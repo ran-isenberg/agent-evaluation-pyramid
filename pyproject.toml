@@ -1,0 +1,97 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent_evaluation_pyramid"
+version = "1.0"
+description = "Sample Strands agentic workflow with an agent evaluation pyramid: unit tests, component and trajectory evals, and end-to-end evals with DeepEval"
+authors = [{name = "Ran Isenberg"}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3.15",
+]
+readme = "README.md"
+keywords = ["agent evaluation", "ai agent testing", "llm as a judge", "deepeval", "strands agents", "amazon bedrock"]
+license = {text = "MIT"}
+requires-python = ">=3.15"
+dependencies = [
+    "pydantic>=2.12.0",
+    "strands-agents>=1.69.0",
+    "boto3>=1.40.0",
+    "aws-lambda-env-modeler",
+]
+
+[project.urls]
+Repository = "https://github.com/ran-isenberg/agent-evaluation-pyramid"
+
+[dependency-groups]
+dev = [
+    "deepeval>=4.3.7",
+    "pytest",
+    "pytest-mock",
+    "pytest-cov",
+    "ruff",
+    "radon",
+    "xenon",
+    "pre-commit",
+    "mypy",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["service"]
+
+[tool.hatch.build]
+skip-excluded-dirs = true
+
+[tool.pytest.ini_options]
+testpaths = "tests"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    # DeepEval's tracing still calls asyncio.iscoroutinefunction, deprecated in Python 3.14+
+    "ignore:.*asyncio.iscoroutinefunction.*:DeprecationWarning",
+]
+
+[tool.ruff]
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pypackages__",
+    "build",
+    "dist",
+    "venv",
+    ".vscode",
+    ".pytest_cache",
+    ".deepeval",
+    ".github",
+]
+
+line-length = 150
+indent-width = 4
+force-exclude = true
+target-version = "py315"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "C",  # flake8-comprehensions
+    "B",  # flake8-bugbear
+]
+ignore = [ "E203", "E266", "E501", "W191"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+quote-style = "single"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.ruff.lint.isort]
+known-third-party = ["pydantic", "strands", "deepeval"]
