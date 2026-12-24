@@ -1,4 +1,4 @@
-.PHONY: dev format format-fix lint complex pre-commit unit component e2e evals pr update-deps
+.PHONY: dev format format-fix lint complex pre-commit unit component e2e evals pr update-deps build-agent synth deploy e2e-agentcore destroy
 
 # use the project .venv even when another virtualenv is active
 unexport VIRTUAL_ENV
@@ -37,7 +37,36 @@ e2e:
 
 evals: component e2e
 
-pr: format pre-commit complex lint unit
+# evals run last, so a cheaper failure stops the gate before Bedrock is called
+pr: format pre-commit complex lint unit evals
+
+# the AgentCore Runtime code artifact: runtime dependencies for Linux ARM64 and Python 3.14, the service package,
+# and the entrypoint at the root
+AGENT_DIR := build/agent
+
+build-agent:
+	rm -rf $(AGENT_DIR)
+	mkdir -p $(AGENT_DIR)
+	uv export --quiet --frozen --no-hashes --no-emit-project --no-default-groups --group runtime -o build/requirements.txt
+	uv pip install --quiet --target $(AGENT_DIR) --python-platform aarch64-manylinux2014 --python-version 3.14 \
+		--only-binary=:all: -r build/requirements.txt
+	cp -R service $(AGENT_DIR)/service
+	cp service/runtime/main.py $(AGENT_DIR)/main.py
+	find $(AGENT_DIR) -name '__pycache__' -type d -prune -exec rm -rf {} +
+
+synth: build-agent
+	cdk synth
+
+# creates AWS resources that cost money while sessions run: run `make destroy` when you are done
+deploy: build-agent
+	cdk deploy --require-approval never
+
+# end-to-end evals against the deployed runtime, which costs money (Bedrock, AgentCore)
+e2e-agentcore:
+	EVAL_TARGET=agentcore $(DEEPEVAL) tests/e2e
+
+destroy:
+	cdk destroy --force
 
 update-deps:
 	uv lock --upgrade

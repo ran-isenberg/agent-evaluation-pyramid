@@ -21,9 +21,8 @@ class FakeBedrock:
 
 
 @pytest.fixture
-def judge(mocker):
-    mocker.patch('tests.evals.judge.boto3.client')
-    return JudgeModel(model_id='judge-model', region='us-east-1')
+def judge():
+    return JudgeModel(model_id='judge-model')
 
 
 def test_judge_validates_reply_against_schema(judge):

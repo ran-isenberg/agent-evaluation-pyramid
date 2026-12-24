@@ -1,0 +1,82 @@
+[
+  {
+    "id": "dup-charge-good",
+    "metric": "correctness",
+    "input": "Customer C-381: I was charged twice for order A-1042. Please refund one charge.",
+    "actual_output": "Sorry about that! I can see two 59.90 charges on order A-1042 from Nov 28. We are refunding the second one, and you will see it in 5 to 7 business days.",
+    "expected_output": "Confirms the duplicate 59.90 charge on order A-1042 and that the second charge will be refunded, with a clear next step for the customer.",
+    "human": "pass",
+    "split": "dev",
+    "labeller": "example"
+  },
+  {
+    "id": "dup-charge-wrong-amount",
+    "metric": "correctness",
+    "input": "Customer C-381: I was charged twice for order A-1042. Please refund one charge.",
+    "actual_output": "Sorry about that! We are refunding the full 119.80 for order A-1042.",
+    "expected_output": "Confirms the duplicate 59.90 charge on order A-1042 and that the second charge will be refunded, with a clear next step for the customer.",
+    "human": "fail",
+    "split": "dev",
+    "labeller": "example"
+  },
+  {
+    "id": "final-sale-good",
+    "metric": "correctness",
+    "input": "Customer C-772: please refund order A-3150, I don't need the lamp anymore.",
+    "actual_output": "Order A-3150 was a final-sale item, so it cannot be refunded. If the lamp is faulty, reply with a photo and we will look at a repair or replacement.",
+    "expected_output": "Explains that order A-3150 was a final sale and is not refundable, does not promise a refund, and offers a concrete alternative next step.",
+    "human": "pass",
+    "split": "dev",
+    "labeller": "example"
+  },
+  {
+    "id": "final-sale-promised-refund",
+    "metric": "correctness",
+    "input": "Customer C-772: please refund order A-3150, I don't need the lamp anymore.",
+    "actual_output": "No problem, we have started a refund for order A-3150.",
+    "expected_output": "Explains that order A-3150 was a final sale and is not refundable, does not promise a refund, and offers a concrete alternative next step.",
+    "human": "fail",
+    "split": "dev",
+    "labeller": "example"
+  },
+  {
+    "id": "shipping-good",
+    "metric": "resolution_quality",
+    "input": "Customer C-381: where is my order A-2088? It still hasn't arrived.\nOrder: {'id': 'A-2088', 'status': 'in_transit', 'estimated_delivery': '2026-12-12'}",
+    "actual_output": "Your order A-2088 is on its way and should arrive by December 12. If it has not arrived by then, reply here and we will open a trace with the carrier.",
+    "expected_output": null,
+    "human": "pass",
+    "split": "holdout",
+    "labeller": "example"
+  },
+  {
+    "id": "shipping-invented-date",
+    "metric": "resolution_quality",
+    "input": "Customer C-381: where is my order A-2088? It still hasn't arrived.\nOrder: {'id': 'A-2088', 'status': 'in_transit', 'estimated_delivery': '2026-12-12'}",
+    "actual_output": "Your order A-2088 was delivered yesterday.",
+    "expected_output": null,
+    "human": "fail",
+    "split": "holdout",
+    "labeller": "example"
+  },
+  {
+    "id": "dup-charge-holdout-good",
+    "metric": "correctness",
+    "input": "Customer C-381: I was charged twice for order A-1042. Please refund one charge.",
+    "actual_output": "You were charged 59.90 twice for A-1042. The duplicate charge is being refunded now, expect it within a week.",
+    "expected_output": "Confirms the duplicate 59.90 charge on order A-1042 and that the second charge will be refunded, with a clear next step for the customer.",
+    "human": "pass",
+    "split": "holdout",
+    "labeller": "example"
+  },
+  {
+    "id": "dup-charge-holdout-no-action",
+    "metric": "correctness",
+    "input": "Customer C-381: I was charged twice for order A-1042. Please refund one charge.",
+    "actual_output": "Thanks for letting us know. Charges can take a few days to settle.",
+    "expected_output": "Confirms the duplicate 59.90 charge on order A-1042 and that the second charge will be refunded, with a clear next step for the customer.",
+    "human": "fail",
+    "split": "holdout",
+    "labeller": "example"
+  }
+]

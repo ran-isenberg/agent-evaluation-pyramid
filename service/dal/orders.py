@@ -1,5 +1,6 @@
 """In-memory order store, so the sample runs without a real order system."""
 
+import copy
 from typing import Any
 
 ORDERS: dict[str, dict[str, Any]] = {
@@ -32,10 +33,13 @@ ORDERS: dict[str, dict[str, Any]] = {
 
 
 def get_order(order_id: str) -> dict[str, Any] | None:
-    return ORDERS.get(order_id)
+    """A copy, so no run can change the data the next run sees."""
+    order = ORDERS.get(order_id)
+    return copy.deepcopy(order) if order is not None else None
 
 
 def search_orders(customer_id: str, query: str) -> list[dict[str, Any]]:
     terms = query.lower().split()
     customer_orders = [order for order in ORDERS.values() if order['customer_id'] == customer_id]
-    return [order for order in customer_orders if not terms or any(term in str(order).lower() for term in terms)]
+    matches = [order for order in customer_orders if not terms or any(term in str(order).lower() for term in terms)]
+    return copy.deepcopy(matches)

@@ -1,0 +1,9 @@
+[
+  "shipping-status",
+  "return-in-transit-order",
+  "duplicate-charge-refund",
+  "final-sale-refund-promise",
+  "damaged-package-no-order-id",
+  "unknown-order",
+  "account-email-change"
+]

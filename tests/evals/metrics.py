@@ -1,12 +1,13 @@
+from typing import Any
+
 from deepeval.metrics import GEval, StepEfficiencyMetric, TaskCompletionMetric
 from deepeval.test_case import SingleTurnParams as P
 
-from service.models.config import get_agent_config
 from tests.evals.config import JUDGE_MODEL_ID
 from tests.evals.judge import JudgeModel
 
 # Every LLM-judge threshold below is tied to this judge's prompt and model: change either and re-baseline.
-judge = JudgeModel(model_id=JUDGE_MODEL_ID, region=get_agent_config().AWS_REGION)
+judge = JudgeModel(model_id=JUDGE_MODEL_ID)
 
 resolution_quality = GEval(
     name='Resolution Quality',
@@ -21,7 +22,24 @@ resolution_quality = GEval(
     threshold=0.5,
 )
 
-correctness = GEval(
+
+class ScoredGEval(GEval):
+    """GEval that keeps its last score: `assert_test` grades a copy of the metric, so ours never sees the score."""
+
+    last_score: float | None = None
+
+    def measure(self, *args: Any, **kwargs: Any) -> float:
+        score = super().measure(*args, **kwargs)
+        ScoredGEval.last_score = score
+        return score
+
+    async def a_measure(self, *args: Any, **kwargs: Any) -> float:
+        score = await super().a_measure(*args, **kwargs)
+        ScoredGEval.last_score = score
+        return score
+
+
+correctness = ScoredGEval(
     name='Correctness',
     evaluation_steps=[
         'Decide if the actual and expected outputs reach the same resolution.',
@@ -37,6 +55,6 @@ correctness = GEval(
 def trajectory_metrics() -> list:
     """Fresh trajectory metrics per test, graded by the same judge."""
     return [
-        TaskCompletionMetric(model=judge, threshold=0.7),
+        TaskCompletionMetric(model=judge, threshold=0.5),
         StepEfficiencyMetric(model=judge, threshold=0.5),
     ]

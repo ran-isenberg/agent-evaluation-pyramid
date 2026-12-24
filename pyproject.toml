@@ -12,23 +12,33 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
-    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: 3.14",
 ]
 readme = "README.md"
-keywords = ["agent evaluation", "ai agent testing", "llm as a judge", "deepeval", "strands agents", "amazon bedrock"]
+keywords = ["agent evaluation", "ai agent testing", "llm as a judge", "deepeval", "strands agents", "amazon bedrock", "agentcore", "aws cdk"]
 license = {text = "MIT"}
-requires-python = ">=3.15"
+requires-python = ">=3.14"
 dependencies = [
     "pydantic>=2.12.0",
     "strands-agents>=1.69.0",
     "boto3>=1.40.0",
     "aws-lambda-env-modeler",
+    "bedrock-agentcore>=1.26.0",
 ]
 
 [project.urls]
 Repository = "https://github.com/ran-isenberg/agent-evaluation-pyramid"
 
 [dependency-groups]
+# installed into the AgentCore Runtime artifact only: AWS Distro for OpenTelemetry sends the runtime's traces
+runtime = [
+    "aws-opentelemetry-distro>=0.22.0",
+]
+# infrastructure as code for the AgentCore Runtime deployment
+cdk = [
+    "aws-cdk-lib>=2.279.0",
+    "constructs>=10.4",
+]
 dev = [
     "deepeval>=4.3.7",
     "pytest",
@@ -40,6 +50,9 @@ dev = [
     "pre-commit",
     "mypy",
 ]
+
+[tool.uv]
+default-groups = ["dev", "cdk", "runtime"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["service"]
@@ -53,6 +66,9 @@ asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
     # DeepEval's tracing still calls asyncio.iscoroutinefunction, deprecated in Python 3.14+
     "ignore:.*asyncio.iscoroutinefunction.*:DeprecationWarning",
+    # bedrock-agentcore still declares a class-based pydantic config
+    "ignore:Support for class-based `config` is deprecated:DeprecationWarning",
+    "ignore:datetime.datetime.utcnow:DeprecationWarning:bedrock_agentcore.*",
 ]
 
 [tool.ruff]
@@ -69,12 +85,13 @@ exclude = [
     ".pytest_cache",
     ".deepeval",
     ".github",
+    "cdk.out",
 ]
 
 line-length = 150
 indent-width = 4
 force-exclude = true
-target-version = "py315"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = [

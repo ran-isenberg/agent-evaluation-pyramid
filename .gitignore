@@ -259,3 +259,9 @@ node_modules/
 .deepeval/
 .env
 coverage.xml
+.eval-results/
+
+# AgentCore Runtime build and CDK
+build/
+cdk.out/
+cdk-outputs.json

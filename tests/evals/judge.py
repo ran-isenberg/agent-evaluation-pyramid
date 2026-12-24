@@ -4,6 +4,8 @@ import boto3
 from deepeval.models import DeepEvalBaseLLM
 from pydantic import BaseModel, ValidationError
 
+from service.models.config import get_agent_config
+
 
 class JudgeError(RuntimeError):
     """The judge did not return a valid reply. This is an error, never a score."""
@@ -12,20 +14,24 @@ class JudgeError(RuntimeError):
 class JudgeModel(DeepEvalBaseLLM):
     """LLM judge on Amazon Bedrock. Use a different model than the agent."""
 
-    def __init__(self, model_id: str, region: str | None = None, max_retries: int = 2):
+    def __init__(self, model_id: str, max_retries: int = 2):
         self.model_id = model_id
-        self.region = region
         self.max_retries = max_retries
         super().__init__(model_id)
 
     def load_model(self) -> Any:
-        return boto3.client('bedrock-runtime', region_name=self.region)
+        return None  # the client is created on first use, so test discovery needs no AWS settings
+
+    def _client(self) -> Any:
+        if self.model is None:
+            self.model = boto3.client('bedrock-runtime', region_name=get_agent_config().AWS_REGION)
+        return self.model
 
     def get_model_name(self) -> str:
         return self.model_id
 
     def generate(self, prompt: str, schema: type[BaseModel] | None = None) -> Any:
-        client: Any = self.model
+        client = self._client()
         for _ in range(self.max_retries + 1):
             response = client.converse(
                 modelId=self.model_id,

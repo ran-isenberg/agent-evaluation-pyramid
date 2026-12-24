@@ -23,3 +23,8 @@ def get_history(customer_id: str) -> dict[str, Any]:
 def tag_current_ticket(category: str) -> str:
     TAGS.append(category)
     return f'ticket tagged as {category}'
+
+
+def reset() -> None:
+    """Clear everything a run wrote, so each eval trial starts from the same fresh state."""
+    TAGS.clear()

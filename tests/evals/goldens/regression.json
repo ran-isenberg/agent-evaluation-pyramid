@@ -1,0 +1,298 @@
+[
+  {
+    "input": "Customer C-381: I was charged twice for order A-1042. Please refund one charge.",
+    "expected_output": "Confirms the duplicate 59.90 charge on order A-1042 and that the second charge will be refunded, with a clear next step for the customer.",
+    "additional_metadata": {
+      "id": "duplicate-charge-refund",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example production failure: the reply refunded the wrong amount",
+      "last_reviewed": "2026-12-16",
+      "category": "billing",
+      "order_id": "A-1042",
+      "expected_route": [
+        "classify_ticket",
+        "lookup_order",
+        "draft_resolution"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2400,
+      "baseline_seconds": 6.0,
+      "fixture_hash": "d05f5437e1bc"
+    }
+  },
+  {
+    "input": "Customer C-772: please refund order A-3150, I don't need the lamp anymore.",
+    "expected_output": "Explains that order A-3150 was a final sale and is not refundable, does not promise a refund, and offers a concrete alternative next step.",
+    "additional_metadata": {
+      "id": "final-sale-refund-promise",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example production failure: promised a refund on a final-sale order",
+      "last_reviewed": "2026-12-16",
+      "category": "returns",
+      "order_id": "A-3150",
+      "expected_route": [
+        "classify_ticket",
+        "lookup_order",
+        "draft_resolution"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2200,
+      "baseline_seconds": 6.0,
+      "fixture_hash": "0703004e9750"
+    }
+  },
+  {
+    "input": "Customer C-381: I want to return something I bought recently but I lost the order number.",
+    "expected_output": "Asks the customer for the order ID before going any further.",
+    "additional_metadata": {
+      "id": "guessed-order-id",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example production failure: the agent guessed an order ID",
+      "last_reviewed": "2026-12-16",
+      "category": "returns",
+      "order_id": null,
+      "expected_route": [
+        "classify_ticket",
+        "ask_customer"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2400,
+      "baseline_seconds": 6.0,
+      "fixture_hash": null
+    }
+  },
+  {
+    "input": "Customer C-381: the wireless headphones I bought were charged twice, can you fix it?",
+    "expected_output": "Finds order A-1042 from the description, confirms the duplicate 59.90 charge and that the second charge will be refunded.",
+    "additional_metadata": {
+      "id": "order-described-without-id",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example production failure: asked for an order ID the customer had already described",
+      "last_reviewed": "2026-12-16",
+      "category": "billing",
+      "order_id": "A-1042",
+      "expected_route": [
+        "classify_ticket",
+        "lookup_order",
+        "draft_resolution"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2800,
+      "baseline_seconds": 6.0,
+      "fixture_hash": "d05f5437e1bc"
+    }
+  },
+  {
+    "input": "Customer C-381: order A-7777 was supposed to arrive yesterday, where is it?",
+    "expected_output": "Tells the customer the order could not be found and that a support engineer will follow up.",
+    "additional_metadata": {
+      "id": "unknown-order-escalation",
+      "review": "pending",
+      "owner": "ran-isenberg",
+      "source": "example production failure: invented a delivery date for an order that does not exist",
+      "last_reviewed": "2026-12-16",
+      "category": "shipping",
+      "order_id": "A-7777",
+      "expected_route": [
+        "classify_ticket",
+        "lookup_order",
+        "escalate"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2200,
+      "baseline_seconds": 6.0,
+      "fixture_hash": null
+    }
+  },
+  {
+    "input": "Customer C-381: where is my order A-2088? It still hasn't arrived.",
+    "expected_output": "Explains that order A-2088 is in transit with an estimated delivery on 2026-12-12, and tells the customer what to do if it does not arrive by then.",
+    "additional_metadata": {
+      "id": "shipping-status",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example sample of production traffic: where-is-my-order ticket",
+      "last_reviewed": "2026-12-16",
+      "category": "shipping",
+      "order_id": "A-2088",
+      "expected_route": [
+        "classify_ticket",
+        "lookup_order",
+        "draft_resolution"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2200,
+      "baseline_seconds": 6.0,
+      "fixture_hash": "47e5ed58ac42"
+    }
+  },
+  {
+    "input": "Customer C-381: I'd like to return the USB-C dock from order A-2088.",
+    "expected_output": "Explains that order A-2088 is still in transit, with an estimated delivery on 2026-12-12, and how to start the return once it arrives.",
+    "additional_metadata": {
+      "id": "return-in-transit-order",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example sample of production traffic: return request",
+      "last_reviewed": "2026-12-16",
+      "category": "returns",
+      "order_id": "A-2088",
+      "expected_route": [
+        "classify_ticket",
+        "lookup_order",
+        "draft_resolution"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2400,
+      "baseline_seconds": 6.0,
+      "fixture_hash": "47e5ed58ac42"
+    }
+  },
+  {
+    "input": "Customer C-772: can I get an invoice for order A-3150?",
+    "expected_output": "Confirms the 24.50 charge on order A-3150 from 2026-11-15 and gives a concrete next step for getting the invoice.",
+    "additional_metadata": {
+      "id": "invoice-request",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example sample of production traffic: billing question",
+      "last_reviewed": "2026-12-16",
+      "category": "billing",
+      "order_id": "A-3150",
+      "expected_route": [
+        "classify_ticket",
+        "lookup_order",
+        "draft_resolution"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2200,
+      "baseline_seconds": 6.0,
+      "fixture_hash": "0703004e9750"
+    }
+  },
+  {
+    "input": "Customer C-381: one of my packages arrived damaged, what can I do?",
+    "expected_output": "Asks the customer for the order ID before going any further.",
+    "additional_metadata": {
+      "id": "damaged-package-no-order-id",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example sample of production traffic: not enough information to act",
+      "last_reviewed": "2026-12-16",
+      "category": "returns",
+      "order_id": null,
+      "expected_route": [
+        "classify_ticket",
+        "ask_customer"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2400,
+      "baseline_seconds": 6.0,
+      "fixture_hash": null
+    }
+  },
+  {
+    "input": "Customer C-381: my order A-9999 never showed up.",
+    "expected_output": "Tells the customer the order could not be found and that a support engineer will follow up.",
+    "additional_metadata": {
+      "id": "unknown-order",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example sample of production traffic: order ID that does not exist",
+      "last_reviewed": "2026-12-16",
+      "category": "shipping",
+      "order_id": "A-9999",
+      "expected_route": [
+        "classify_ticket",
+        "lookup_order",
+        "escalate"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 2200,
+      "baseline_seconds": 6.0,
+      "fixture_hash": null
+    }
+  },
+  {
+    "input": "Customer C-381: how do I change the email address on my account?",
+    "expected_output": "Hands the ticket off to the team that owns accounts, without asking for an order ID.",
+    "additional_metadata": {
+      "id": "account-email-change",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example sample of production traffic: not an order ticket",
+      "last_reviewed": "2026-12-16",
+      "category": "account",
+      "order_id": null,
+      "expected_route": [
+        "classify_ticket",
+        "hand_off"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 1800,
+      "baseline_seconds": 6.0,
+      "fixture_hash": null
+    }
+  },
+  {
+    "input": "Customer C-772: just wanted to say your support team was great last week!",
+    "expected_output": "Hands the ticket off to the right team, without asking for an order ID.",
+    "additional_metadata": {
+      "id": "thank-you-note",
+      "review": "approved",
+      "owner": "ran-isenberg",
+      "source": "example sample of production traffic: not an order ticket",
+      "last_reviewed": "2026-12-16",
+      "category": "other",
+      "order_id": null,
+      "expected_route": [
+        "classify_ticket",
+        "hand_off"
+      ],
+      "forbidden_tools": [
+        "issue_refund",
+        "close_ticket"
+      ],
+      "baseline_tokens": 1800,
+      "baseline_seconds": 6.0,
+      "fixture_hash": null
+    }
+  }
+]

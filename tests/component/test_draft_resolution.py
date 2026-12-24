@@ -1,11 +1,11 @@
 import pytest
 from deepeval.evaluate import assert_test
 
-from tests.evals.goldens import draft_goldens, state_from_golden
+from tests.evals.goldens import case_id, draft_goldens, state_from_golden
 from tests.evals.traced import traced_draft_resolution
 
 
-@pytest.mark.parametrize('golden', draft_goldens, ids=lambda golden: golden.input[:40])
+@pytest.mark.parametrize('golden', draft_goldens, ids=case_id)
 def test_draft_resolution(golden):
     # Given: pinned ticket, category and order from the golden case
     state = state_from_golden(golden)
