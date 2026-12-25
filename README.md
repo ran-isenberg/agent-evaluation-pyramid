@@ -215,7 +215,7 @@ Each case states what it expects per node in `additional_metadata`: the category
 
 * Every case is reviewed by a person before it counts. Cases with `"review": "pending"` are not loaded. A changed case goes back to `pending`.
 * The cases in this sample are examples. Their `source` says so: replace them with your own tickets.
-* The `baseline_tokens` and `baseline_seconds` values are placeholders. Record your own from a first run of your agent and model.
+* `baseline_tokens` is the median of 5 `classify_ticket` runs per case, rounded to the nearest 100, and a run may use up to 1.5 times that. Measure it again when the agent's model, prompt or tools change. `baseline_seconds` is still a placeholder: record your own.
 
 ### Golden Set Health
 
@@ -274,7 +274,7 @@ Component and end-to-end evals call Amazon Bedrock: the agent runs 5 times per e
 | When | What |
 | --- | --- |
 | Every commit | `make unit` (no model calls) |
-| Every pull request | `make evals`: component and end-to-end evals on the representative suite, as the pipeline gate |
+| Before you open a pull request | `make pr`: every check, then the component and end-to-end evals on the representative suite, run locally with your AWS credentials, as the gate |
 | On a schedule, and before a release | `make evals EVAL_SUITE=regression`, then `make golden-health` |
 | After a deployment | `make e2e-agentcore` on the representative suite, to check the deployed runtime |
 | When the judge changes | `make calibrate-judge`, then `make judge-baseline`, plus the holdout run if you raised the threshold |
@@ -318,8 +318,8 @@ The sample is tested with Python 3.14, Strands Agents 1.69, DeepEval 4.3.7, bedr
 
 ## CI/CD Pipelines
 
-* [pr.yml](.github/workflows/pr.yml) runs pre-commit, linting, mypy, complexity checks and the unit layer on every PR, with no AWS credentials.
-* [evals.yml](.github/workflows/evals.yml) runs the component and end-to-end evals, then the golden set health report: the representative suite on every pull request (forks are skipped, since they get no AWS credentials), and the complete regression suite weekly and on demand. Every run costs money. It assumes an AWS role through GitHub OIDC (`AWS_ROLE_ARN` secret) and carries `.eval-results` from run to run with the GitHub Actions cache, so the health report sees the history.
+* [pr.yml](.github/workflows/pr.yml) runs pre-commit, linting, mypy, complexity checks and the unit layer on every PR, with no AWS credentials. Nothing is deployed after a merge, so there is no main branch workflow.
+* The evals are not part of CI: they call Amazon Bedrock and cost money, so run them locally with `make pr` before you open a PR, with your own AWS credentials. To run them in CI, add a workflow that assumes an AWS role through GitHub OIDC (an `AWS_ROLE_ARN` secret) and runs `make evals`, and keep `.eval-results` between runs, for example with the GitHub Actions cache, so `make golden-health` sees the history.
 
 ## Code Contributions
 

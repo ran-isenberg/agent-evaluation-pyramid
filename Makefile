@@ -1,4 +1,4 @@
-.PHONY: dev format format-fix lint complex pre-commit unit component e2e evals pr update-deps build-agent synth deploy e2e-agentcore destroy
+.PHONY: dev format format-fix lint complex pre-commit unit component e2e evals pr update-deps build-agent synth deploy e2e-agentcore destroy calibrate-judge calibrate-judge-holdout judge-baseline golden-health
 
 # use the project .venv even when another virtualenv is active
 unexport VIRTUAL_ENV
@@ -20,8 +20,8 @@ lint: format
 	uv run mypy --pretty service tests
 
 complex:
-	uv run radon cc -e 'tests/*,.venv/*' .
-	uv run xenon --max-absolute B --max-modules A --max-average A -e 'tests/*,.venv/*' .
+	uv run radon cc -e 'tests/*,.venv/*,build/*,cdk.out/*' .
+	uv run xenon --max-absolute B --max-modules A --max-average A -e 'tests/*,.venv/*,build/*,cdk.out/*' .
 
 pre-commit:
 	uv run pre-commit run -a --show-diff-on-failure
@@ -39,6 +39,22 @@ evals: component e2e
 
 # evals run last, so a cheaper failure stops the gate before Bedrock is called
 pr: format pre-commit complex lint unit evals
+
+# judge calibration calls the judge on Amazon Bedrock and costs money. THRESHOLD=0.7 tests a raised threshold
+CALIBRATE := DEEPEVAL_TELEMETRY_OPT_OUT=YES uv run python -m tests.evals.calibration $(if $(THRESHOLD),--threshold $(THRESHOLD))
+
+calibrate-judge:
+	$(CALIBRATE) --split dev
+
+# allowed once per judge fingerprint
+calibrate-judge-holdout:
+	$(CALIBRATE) --split holdout
+
+judge-baseline:
+	uv run python -m tests.evals.baseline
+
+golden-health:
+	uv run python -m tests.evals.golden_health
 
 # the AgentCore Runtime code artifact: runtime dependencies for Linux ARM64 and Python 3.14, the service package,
 # and the entrypoint at the root

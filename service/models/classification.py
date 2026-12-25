@@ -9,4 +9,7 @@ class Classification(BaseModel):
     """Structured output of the classify_ticket agent."""
 
     category: Category = Field(description='The ticket category')
-    order_id: str | None = Field(default=None, description='The order ID the ticket is about, or null if it is not stated or ambiguous')
+    order_id: str | None = Field(
+        default=None,
+        description='The order ID exactly as the ticket states it, even if it is not in the customer history. If none is stated, the single matching order, or null',
+    )
