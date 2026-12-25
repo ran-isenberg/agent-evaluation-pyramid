@@ -30,6 +30,7 @@ def test_wrong_exit_fails_without_calling_the_judge(mocker, records, judge):
     assert e2e.run_trial(_golden(Route.DRAFT_RESOLUTION), trial=0) is False
     judge.assert_not_called()
     assert records[0].outcome == 'failed' and records[0].score is None
+    assert records[0].route == Route.ESCALATE  # the exit it took, not the expected one
 
 
 def test_fixed_text_exit_is_graded_by_code_only(mocker, records, judge):

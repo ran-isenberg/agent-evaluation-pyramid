@@ -31,5 +31,5 @@ def run_trial(golden: Golden, trial: int) -> bool:
     if passed and outcome.route == Route.DRAFT_RESOLUTION:
         passed, score = grade_reply(LLMTestCase(input=golden.input, actual_output=outcome.reply, expected_output=golden.expected_output))
 
-    record(new_record(golden, test=trial_test_name(), outcome='passed' if passed else 'failed', trial=trial, score=score))
+    record(new_record(golden, test=trial_test_name(), outcome='passed' if passed else 'failed', trial=trial, score=score, route=outcome.route))
     return passed

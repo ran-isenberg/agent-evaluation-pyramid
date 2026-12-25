@@ -9,6 +9,7 @@ from deepeval.dataset import Golden
 from pydantic import BaseModel, Field
 
 from service.models.config import AGENT_MODEL_ID
+from service.models.state import Route
 from tests.evals.baseline import judge_fingerprint
 from tests.evals.goldens import case_id
 
@@ -23,6 +24,7 @@ class EvalRecord(BaseModel):
     trial: int | None = None
     outcome: Outcome
     score: float | None = None
+    route: Route | None = None  # the exit an end-to-end trial took, so a wrong exit can be diagnosed
     agent_model: str = AGENT_MODEL_ID
     judge_fingerprint: str = Field(default_factory=judge_fingerprint)
 
@@ -32,8 +34,10 @@ def results_file() -> Path:
     return Path(os.environ.get('EVAL_RESULTS_FILE', DEFAULT_RESULTS_FILE))
 
 
-def new_record(golden: Golden, test: str, outcome: Outcome, trial: int | None = None, score: float | None = None) -> EvalRecord:
-    return EvalRecord(case_id=case_id(golden), test=test, trial=trial, outcome=outcome, score=score)
+def new_record(
+    golden: Golden, test: str, outcome: Outcome, trial: int | None = None, score: float | None = None, route: Route | None = None
+) -> EvalRecord:
+    return EvalRecord(case_id=case_id(golden), test=test, trial=trial, outcome=outcome, score=score, route=route)
 
 
 def record(entry: EvalRecord, path: Path | None = None) -> None:

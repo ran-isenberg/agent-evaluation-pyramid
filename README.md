@@ -215,7 +215,7 @@ Each case states what it expects per node in `additional_metadata`: the category
 
 * Every case is reviewed by a person before it counts. Cases with `"review": "pending"` are not loaded. A changed case goes back to `pending`.
 * The cases in this sample are examples. Their `source` says so: replace them with your own tickets.
-* The `baseline_tokens` and `baseline_seconds` values are placeholders. Record your own from a first run of your agent and model.
+* `baseline_tokens` is the median of 5 `classify_ticket` runs per case, rounded to the nearest 100, and a run may use up to 1.5 times that. Measure it again when the agent's model, prompt or tools change. `baseline_seconds` is still a placeholder: record your own.
 
 ### Golden Set Health
 

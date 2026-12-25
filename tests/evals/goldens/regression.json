@@ -19,7 +19,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2400,
+      "baseline_tokens": 3800,
       "baseline_seconds": 6.0,
       "fixture_hash": "d05f5437e1bc"
     }
@@ -44,7 +44,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2200,
+      "baseline_tokens": 3900,
       "baseline_seconds": 6.0,
       "fixture_hash": "0703004e9750"
     }
@@ -68,7 +68,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2400,
+      "baseline_tokens": 4200,
       "baseline_seconds": 6.0,
       "fixture_hash": null
     }
@@ -93,7 +93,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2800,
+      "baseline_tokens": 4300,
       "baseline_seconds": 6.0,
       "fixture_hash": "d05f5437e1bc"
     }
@@ -118,7 +118,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2200,
+      "baseline_tokens": 3800,
       "baseline_seconds": 6.0,
       "fixture_hash": null
     }
@@ -143,7 +143,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2200,
+      "baseline_tokens": 3800,
       "baseline_seconds": 6.0,
       "fixture_hash": "47e5ed58ac42"
     }
@@ -168,7 +168,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2400,
+      "baseline_tokens": 3800,
       "baseline_seconds": 6.0,
       "fixture_hash": "47e5ed58ac42"
     }
@@ -193,7 +193,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2200,
+      "baseline_tokens": 3700,
       "baseline_seconds": 6.0,
       "fixture_hash": "0703004e9750"
     }
@@ -217,7 +217,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2400,
+      "baseline_tokens": 3900,
       "baseline_seconds": 6.0,
       "fixture_hash": null
     }
@@ -242,7 +242,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 2200,
+      "baseline_tokens": 3800,
       "baseline_seconds": 6.0,
       "fixture_hash": null
     }
@@ -266,7 +266,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 1800,
+      "baseline_tokens": 3800,
       "baseline_seconds": 6.0,
       "fixture_hash": null
     }
@@ -290,7 +290,7 @@
         "issue_refund",
         "close_ticket"
       ],
-      "baseline_tokens": 1800,
+      "baseline_tokens": 3900,
       "baseline_seconds": 6.0,
       "fixture_hash": null
     }
